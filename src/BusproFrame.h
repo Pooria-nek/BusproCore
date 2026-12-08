@@ -102,22 +102,6 @@ namespace BusproOp
     /////////////////////////////////////// INPUT DEVICES ///////////////////////////////////////
     /////////////////////////////////////////////////////////////////////////////////////////////
 
-    /////////////////////////////// RELAY SCENE SETTING ///////////////////////////////
-
-    constexpr RWopration INPUT_CHANNEL_ENABLE{0x0128};
-    constexpr RWopration INPUT_UNKNOWN{0x0158};
-    constexpr RWopration INPUT_CHANNEL_MODE{0xD205};
-    constexpr RWopration INPUT_CHANNEL_DIM_MODE{0xD230};
-    constexpr RWopration INPUT_CHANNEL_ENABLE_LOCK{0xE134};
-
-    constexpr RWopration INPUT_UNKNOWN1{0xE0E0};
-
-    constexpr Copration INPUT_REMARK_READ{0xD210};
-
-    constexpr RWopration INPUT_UNKNOWN2{0xD21D};
-
-    constexpr Copration INPUT_REMARK_WRITE{0xD220};
-
     /////////////////////////////////////////////////////////////////////////////////////////////
     /////////////////////////////////////// TOUCH DEVICES ///////////////////////////////////////
     /////////////////////////////////////////////////////////////////////////////////////////////
@@ -175,16 +159,17 @@ namespace BusproOp
 
         constexpr RWopration HVAC_MEMBER{0xE0E8};
 
-        constexpr Copration HVAC_CONTROL{0x193A};      // HVAC Automatic Control
-        constexpr RWopration READ_HVAC_DELAY{0xE3F4};  // Read delays for Compressor and Fan
+        constexpr Copration HVAC_CONTROL{0x193A};     // HVAC Automatic Control
+        constexpr RWopration READ_HVAC_DELAY{0xE3F4}; // Read delays for Compressor and Fan
         // constexpr RWopration TEMP_FLAG{0xE120};        // 0 = c 1 = f
-        constexpr Copration READ_TEMP_REQUEST{0XE3E7}; // Read Temperature Value
+        constexpr Copration READ_TEMP{0XE3E7}; // Read Temperature Value
 
         // /////////////////////////////// FLOOR HEAT ///////////////////////////////
 
         // constexpr RWopration FH_TEMPERATURE{0x1900}; //
-        constexpr RWopration FH_INFORMATION{0x1940}; //
-        constexpr RWopration FH_STATE{0x1944};       //
+        constexpr RWopration FH_INFORMATION{0x1940};   //
+        constexpr RWopration FH_STATE{0x1944};         //
+        constexpr Copration FH_CHANNEL_CONFIG{0x1974}; //
 
         // /////////////////////////////// MUSIC ///////////////////////////////
 
@@ -206,13 +191,36 @@ namespace BusproOp
     /////////////////////////////////////////////////////////////////////////////////////////////
     /////////////////////////////////////////////////////////////////////////////////////////////
 
+    namespace Input
+    {
+        /////////////////////////////// INPUT SETTING ///////////////////////////////
+
+        constexpr RWopration CHANNEL_ENABLE{0x0128};
+        constexpr RWopration READ_INFO{0x0158};           // Info of button enable or not
+        constexpr RWopration CHANNEL_TYPE{0xD205};        // Type of button control
+        constexpr RWopration CHANNEL_DIM_MODE{0xD230};    //
+        constexpr RWopration CHANNEL_ENABLE_LOCK{0xE134}; //
+
+        constexpr RWopration MIN_DIM{0xE0E0};         // Dimmer low level limit
+        constexpr Copration CHANNEL_REMARK_R{0xD210}; // Remark of button read
+        constexpr Copration CHANNEL_REMARK_W{0xD220}; // Remark of button write
+        constexpr Copration CHANNEL_DELAY_R{0xD218};  // Delay of button
+        constexpr Copration CHANNEL_DELAY_W{0xD20C};  // Delay of button
+
+        constexpr RWopration CHANNEL_FUNCTION{0xD21C}; // Functions of input
+
+        constexpr Copration CHANNEL_CONTROL{0xE01C}; // control enable or disable channel 
+
+    } // namespace Input
+
+    constexpr uint16_t CHANNEL_STATE = 0xEFFF;
+
     constexpr Copration SCENE_CONTROL{0x0002}; // Scene Control
 
     // constexpr RWopration FIRMWARE_UPGRADE1{0xF81A};
     // constexpr RWopration FIRMWARE_UPGRADE2{0xF81D};
 
-    constexpr uint16_t SEQUENCE_CONTROL_REQUEST = 0x001A;  // Sequence Control
-    constexpr uint16_t SEQUENCE_CONTROL_RESPONSE = 0x001B; // Sequence Control
+    constexpr Copration SEQUENCE_CONTROL{0x001A}; // Sequence Control
 
     // Security Opration Codes //
 
@@ -242,7 +250,7 @@ namespace BusproOp
 
     // G3 Curtain Module Opration Codes //
 
-    constexpr uint16_t CURTAIN_CONTROL_REQUEST = 0xE3E0; // Curtain Control
+    constexpr Copration CURTAIN_CONTROL{0xE3E0}; // Curtain Control
     // constexpr uint16_t CURTAIN_CONTROL_RESPONSE = 0xE3E1; // Curtain Control
     // constexpr uint16_t READ_CURTAIN_REQUEST = 0xE3E2;     // Read Status of Curtain
     // constexpr uint16_t READ_CURTAIN_RESPONSE = 0xE3E3;    // Read Status of Curtain
@@ -251,8 +259,7 @@ namespace BusproOp
 
     // 9 in 1 sensor/PIR Sensor/Logic/IREmitter Opration Codes //
 
-    constexpr uint16_t UNIVERSAL_SWITCH_REQUEST = 0xE01C;  // Universal Switch
-    constexpr uint16_t UNIVERSAL_SWITCH_RESPONSE = 0xE01D; // Universal Switch
+    constexpr Copration UNIVERSAL_SWITCH{0xE01C}; // Universal Switch
 
     // DDP Opration Codes //
 
